@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاسبه‌گر درصد</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg,#e0e7ff,#f8fafc);
+  color: #172033;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #00000015;
+}
+
+h2 {
+  text-align: center;
+  color: #3730a3;
+  margin-top: 5px;
+}
+
+.description {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+}
+
+input:focus {
+  border-color: #4f46e5;
+}
+
+.result {
+  margin-top: 15px;
+  padding: 17px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.percent {
+  font-weight: bold;
+  color: #475569;
+}
+
+.value {
+  color: #3730a3;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>محاسبه‌گر درصد</h2>
+
+<p class="description">
+محاسبه سریع درصد مبلغ دلخواه
+</p>
+
+<label>مبلغ موردنظر را وارد کنید:</label>
+
+<input
+  type="text"
+  id="amount"
+  inputmode="decimal"
+  placeholder="مثلاً ۱۰۰۰۰۰۰"
+  oninput="calculate()"
+>
+
+<div class="result">
+  <span class="percent">۵ درصد</span>
+  <span class="value" id="p5">۰</span>
+</div>
+
+<div class="result">
+  <span class="percent">۷ درصد</span>
+  <span class="value" id="p7">۰</span>
+</div>
+
+<div class="result">
+  <span class="percent">۱۰ درصد</span>
+  <span class="value" id="p10">۰</span>
+</div>
+
+<button onclick="clearAll()">پاک کردن مبلغ</button>
+
+<div class="footer">
+محاسبه‌گر درصد | نسخه شخصی
+</div>
+
+</div>
+
+<script>
+function calculate() {
+
+  let value = document.getElementById("amount").value;
+
+  value = value
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[٬,،\s]/g, "")
+    .replace(/٫/g, ".");
+
+  let amount = Number(value);
+
+  if (value === "" || !Number.isFinite(amount)) {
+    amount = 0;
+  }
+
+  const format = n =>
+    n.toLocaleString("fa-IR", {
+      maximumFractionDigits: 2
+    });
+
+  document.getElementById("p5").innerText =
+    format(amount * 0.05);
+
+  document.getElementById("p7").innerText =
+    format(amount * 0.07);
+
+  document.getElementById("p10").innerText =
+    format(amount * 0.10);
+}
+
+function clearAll() {
+  document.getElementById("amount").value = "";
+  calculate();
+}
+</script>
+
+</body>
+</html>
